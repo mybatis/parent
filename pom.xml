@@ -330,6 +330,7 @@
     <compiler.plugin>3.16.0</compiler.plugin>
     <coveralls.plugin>5.1.0</coveralls.plugin>
     <dependency.plugin>3.11.0</dependency.plugin>
+    <dependency-lock.plugin>1.4.0</dependency-lock.plugin>
     <deploy.plugin>3.2.0</deploy.plugin>
     <enforcer.plugin>3.7.0</enforcer.plugin>
     <formatter.plugin>2.29.0</formatter.plugin>
@@ -408,6 +409,7 @@
         </includes>
       </resource>
     </resources>
+
     <pluginManagement>
       <plugins>
 
@@ -971,6 +973,13 @@
           <configuration>
             <publishingServerId>central</publishingServerId>
           </configuration>
+        </plugin>
+
+        <!-- Vandmo Maven Plugins -->
+        <plugin>
+          <groupId>se.vandmo</groupId>
+          <artifactId>dependency-lock-maven-plugin</artifactId>
+          <version>${dependency-lock.plugin}</version>
         </plugin>
       </plugins>
     </pluginManagement>
