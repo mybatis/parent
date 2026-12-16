@@ -258,7 +258,7 @@
 
   <properties>
     <!-- Copyright -->
-    <copyright>2025</copyright>
+    <copyright>2026</copyright>
 
     <!-- General configuration -->
     <allowed.build.jdks note="Any 21, 25, 26, 27, 28">[21,22),[25,26),[26,27),[27,28),[28,29)</allowed.build.jdks>
@@ -293,7 +293,7 @@
     <maven.compiler.testRelease>${java.test.release.version}</maven.compiler.testRelease>
 
     <!-- Maven minimum version -->
-    <maven.min-version>3.9.16</maven.min-version>
+    <maven.min-version>3.10.3</maven.min-version>
 
     <!-- Project Encoding -->
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -317,6 +317,7 @@
     <extra-enforcer-rules.version>1.13.0</extra-enforcer-rules.version>
     <fluido.version>2.1.0</fluido.version>
     <license.version>5.1.2</license.version>
+    <pmd.version>7.28.0</pmd.version>
 
     <!-- Plugins versions -->
     <antrun.plugin>3.2.0</antrun.plugin>
@@ -329,10 +330,11 @@
     <compiler.plugin>3.16.0</compiler.plugin>
     <coveralls.plugin>5.1.0</coveralls.plugin>
     <dependency.plugin>3.11.0</dependency.plugin>
+    <dependency-lock.plugin>1.4.0</dependency-lock.plugin>
     <deploy.plugin>3.2.0</deploy.plugin>
     <enforcer.plugin>3.7.0</enforcer.plugin>
     <formatter.plugin>2.29.0</formatter.plugin>
-    <git-commit.plugin>10.0.2</git-commit.plugin>
+    <git-commit.plugin>10.1.0</git-commit.plugin>
     <gpg.plugin>3.2.8</gpg.plugin>
     <impsort.plugin>1.13.0</impsort.plugin>
     <install.plugin>3.2.0</install.plugin>
@@ -356,7 +358,7 @@
     <source.plugin>3.4.0</source.plugin>
     <spotbugs.plugin>4.10.5.0</spotbugs.plugin>
     <surefire.plugin>3.6.1</surefire.plugin>
-    <taglist.plugin>3.3.0</taglist.plugin>
+    <taglist.plugin>3.3.1</taglist.plugin>
     <versions.plugin>2.26.0</versions.plugin>
     <whitespace.plugin>1.7.0</whitespace.plugin>
 
@@ -407,6 +409,7 @@
         </includes>
       </resource>
     </resources>
+
     <pluginManagement>
       <plugins>
 
@@ -735,7 +738,50 @@
             <analysisCache>true</analysisCache>
             <linkXRef>true</linkXRef>
             <minimumTokens>100</minimumTokens>
+            <printFailingErrors>true</printFailingErrors>
           </configuration>
+          <dependencies>
+            <dependency>
+              <groupId>net.sourceforge.pmd</groupId>
+              <artifactId>pmd-core</artifactId>
+              <version>${pmd.version}</version>
+            </dependency>
+            <dependency>
+              <groupId>net.sourceforge.pmd</groupId>
+              <artifactId>pmd-groovy</artifactId>
+              <version>${pmd.version}</version>
+            </dependency>
+            <dependency>
+              <groupId>net.sourceforge.pmd</groupId>
+              <artifactId>pmd-html</artifactId>
+              <version>${pmd.version}</version>
+            </dependency>
+            <dependency>
+              <groupId>net.sourceforge.pmd</groupId>
+              <artifactId>pmd-java</artifactId>
+              <version>${pmd.version}</version>
+            </dependency>
+            <dependency>
+              <groupId>net.sourceforge.pmd</groupId>
+              <artifactId>pmd-javascript</artifactId>
+              <version>${pmd.version}</version>
+            </dependency>
+            <dependency>
+              <groupId>net.sourceforge.pmd</groupId>
+              <artifactId>pmd-jsp</artifactId>
+              <version>${pmd.version}</version>
+            </dependency>
+            <dependency>
+              <groupId>net.sourceforge.pmd</groupId>
+              <artifactId>pmd-kotlin</artifactId>
+              <version>${pmd.version}</version>
+            </dependency>
+            <dependency>
+              <groupId>net.sourceforge.pmd</groupId>
+              <artifactId>pmd-xml</artifactId>
+              <version>${pmd.version}</version>
+            </dependency>
+          </dependencies>
         </plugin>
 
         <plugin>
@@ -927,6 +973,13 @@
           <configuration>
             <publishingServerId>central</publishingServerId>
           </configuration>
+        </plugin>
+
+        <!-- Vandmo Maven Plugins -->
+        <plugin>
+          <groupId>se.vandmo</groupId>
+          <artifactId>dependency-lock-maven-plugin</artifactId>
+          <version>${dependency-lock.plugin}</version>
         </plugin>
       </plugins>
     </pluginManagement>
