@@ -312,7 +312,6 @@
     <bcel.version>6.14.1</bcel.version>
     <bnd.version>7.5.0</bnd.version>
     <build-tools.version>1.6.0</build-tools.version>
-    <caffeine.version>3.3.1</caffeine.version>
     <checkstyle.version>14.5.0</checkstyle.version>
     <extra-enforcer-rules.version>1.13.0</extra-enforcer-rules.version>
     <fluido.version>2.1.0</fluido.version>
@@ -349,13 +348,13 @@
     <project-info.plugin>3.9.0</project-info.plugin>
     <release.plugin>3.3.1</release.plugin>
     <resources.plugin>3.5.0</resources.plugin>
-    <rewrite.plugin>6.46.1</rewrite.plugin>
     <scm-publish.plugin>3.3.0</scm-publish.plugin>
     <shade.plugin>3.6.2</shade.plugin>
     <site.plugin>3.22.0</site.plugin>
     <sonar.plugin>5.9.0.7382</sonar.plugin>
     <sortpom.plugin>4.0.0</sortpom.plugin>
     <source.plugin>3.4.0</source.plugin>
+    <spotless.plugin>3.12.0</spotless.plugin>
     <spotbugs.plugin>4.10.5.0</spotbugs.plugin>
     <surefire.plugin>3.7.0</surefire.plugin>
     <taglist.plugin>3.3.1</taglist.plugin>
@@ -951,19 +950,6 @@
           </dependencies>
         </plugin>
 
-        <plugin>
-          <groupId>org.openrewrite.maven</groupId>
-          <artifactId>rewrite-maven-plugin</artifactId>
-          <version>${rewrite.plugin}</version>
-          <dependencies>
-            <dependency>
-              <groupId>com.github.ben-manes.caffeine</groupId>
-              <artifactId>caffeine</artifactId>
-              <version>${caffeine.version}</version>
-            </dependency>
-          </dependencies>
-        </plugin>
-
         <!-- Sonatype Provided Plugins -->
         <plugin>
           <groupId>org.sonatype.central</groupId>
@@ -980,6 +966,59 @@
           <groupId>se.vandmo</groupId>
           <artifactId>dependency-lock-maven-plugin</artifactId>
           <version>${dependency-lock.plugin}</version>
+        </plugin>
+
+        <!-- Diff Plug Maven Plugins -->
+        <plugin>
+          <groupId>com.diffplug.spotless</groupId>
+          <artifactId>spotless-maven-plugin</artifactId>
+          <version>${spotless.plugin}</version>
+          <configuration>
+            <formats>
+              <format>
+                <includes>
+                  <include>**/*.sh</include>
+                  <include>**/*.yml</include>
+                  <include>**/*.yaml</include>
+                </includes>
+                <excludes>
+                  <exclude>**/node_modules/**</exclude>
+                  <exclude>**/target/**</exclude>
+                </excludes>
+                <trimTrailingWhitespace />
+                <endWithNewline />
+                <indent>
+                  <spaces>true</spaces>
+                  <spacesPerTab>2</spacesPerTab>
+                </indent>
+              </format>
+              <format>
+                <includes>
+                  <include>**/*.xml</include>
+                </includes>
+                <excludes>
+                  <exclude>**/node_modules/**</exclude>
+                  <exclude>**/target/**</exclude>
+                  <exclude>**/.pmdruleset.xml</exclude>
+                </excludes>
+                <trimTrailingWhitespace />
+                <endWithNewline />
+                <indent>
+                  <spaces>true</spaces>
+                  <spacesPerTab>4</spacesPerTab>
+                </indent>
+              </format>
+            </formats>
+            <java>
+              <includes>
+                <include>**/*.java</include>
+              </includes>
+              <expandWildcardImports />
+              <removeUnusedImports />
+              <trimTrailingWhitespace />
+              <endWithNewline />
+            </java>
+          </configuration>
         </plugin>
       </plugins>
     </pluginManagement>
@@ -1259,23 +1298,6 @@
             </executions>
           </plugin>
           <plugin>
-            <groupId>org.openrewrite.maven</groupId>
-            <artifactId>rewrite-maven-plugin</artifactId>
-            <configuration>
-              <activeRecipes>
-                <recipe>org.openrewrite.java.RemoveUnusedImports</recipe>
-              </activeRecipes>
-            </configuration>
-            <executions>
-              <execution>
-                <goals>
-                  <goal>run</goal>
-                </goals>
-                <phase>process-sources</phase>
-              </execution>
-            </executions>
-          </plugin>
-          <plugin>
             <groupId>com.github.ekryd.sortpom</groupId>
             <artifactId>sortpom-maven-plugin</artifactId>
             <executions>
@@ -1284,6 +1306,18 @@
                   <goal>sort</goal>
                 </goals>
                 <phase>verify</phase>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>com.diffplug.spotless</groupId>
+            <artifactId>spotless-maven-plugin</artifactId>
+            <executions>
+              <execution>
+                <goals>
+                  <goal>apply</goal>
+                </goals>
+                <phase>process-sources</phase>
               </execution>
             </executions>
           </plugin>
