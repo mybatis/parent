@@ -258,7 +258,7 @@
 
   <properties>
     <!-- Copyright -->
-    <copyright>2025</copyright>
+    <copyright>2026</copyright>
 
     <!-- General configuration -->
     <allowed.build.jdks note="Any 21, 25, 26, 27, 28">[21,22),[25,26),[26,27),[27,28),[28,29)</allowed.build.jdks>
