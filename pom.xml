@@ -1040,7 +1040,7 @@
                 <endWithNewline />
                 <indent>
                   <spaces>true</spaces>
-                  <spacesPerTab>4</spacesPerTab>
+                  <spacesPerTab>2</spacesPerTab>
                 </indent>
               </format>
             </formats>
