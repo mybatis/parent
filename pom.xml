@@ -263,7 +263,7 @@
     <!-- General configuration -->
     <allowed.build.jdks note="Any 21, 25, 27, 28, 29">[21,22),[25,26),[27,28),[28,29),[29,30)</allowed.build.jdks>
     <checkstyle.config>checkstyle.xml</checkstyle.config>
-    <clirr.comparisonVersion>52</clirr.comparisonVersion>
+    <clirr.comparisonVersion>53</clirr.comparisonVersion>
     <formatter.config>eclipse-formatter-config-2space.xml</formatter.config>
     <gcu.product>${project.name}</gcu.product>
     <html.javadocType>-html5</html.javadocType>
