@@ -261,9 +261,9 @@
     <copyright>2026</copyright>
 
     <!-- General configuration -->
-    <allowed.build.jdks note="Any 21, 25, 26, 27, 28">[21,22),[25,26),[26,27),[27,28),[28,29)</allowed.build.jdks>
+    <allowed.build.jdks note="Any 21, 25, 27, 28, 29">[21,22),[25,26),[27,28),[28,29),[29,30)</allowed.build.jdks>
     <checkstyle.config>checkstyle.xml</checkstyle.config>
-    <clirr.comparisonVersion>52</clirr.comparisonVersion>
+    <clirr.comparisonVersion>53</clirr.comparisonVersion>
     <formatter.config>eclipse-formatter-config-2space.xml</formatter.config>
     <gcu.product>${project.name}</gcu.product>
     <html.javadocType>-html5</html.javadocType>
@@ -1040,7 +1040,7 @@
                 <endWithNewline />
                 <indent>
                   <spaces>true</spaces>
-                  <spacesPerTab>4</spacesPerTab>
+                  <spacesPerTab>2</spacesPerTab>
                 </indent>
               </format>
             </formats>
