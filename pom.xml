@@ -316,10 +316,10 @@
     <bnd.version>7.5.0</bnd.version>
     <build-tools.version>1.6.0</build-tools.version>
     <checkstyle.version>14.5.0</checkstyle.version>
-    <extra-enforcer-rules.version>1.13.0</extra-enforcer-rules.version>
+    <extra-enforcer-rules.version>1.14.0</extra-enforcer-rules.version>
     <fluido.version>2.1.0</fluido.version>
     <license.version>5.1.2</license.version>
-    <pmd.version>7.28.0</pmd.version>
+    <pmd.version>7.30.0</pmd.version>
     <restrict-imports-enforcer-rule.version>3.0.2</restrict-imports-enforcer-rule.version>
 
     <!-- Plugins versions -->
@@ -337,7 +337,7 @@
     <deploy.plugin>3.2.0</deploy.plugin>
     <enforcer.plugin>3.7.0</enforcer.plugin>
     <formatter.plugin>2.29.0</formatter.plugin>
-    <git-commit.plugin>10.1.0</git-commit.plugin>
+    <git-commit.plugin>10.1.1</git-commit.plugin>
     <gpg.plugin>3.2.8</gpg.plugin>
     <impsort.plugin>1.13.0</impsort.plugin>
     <install.plugin>3.2.0</install.plugin>
