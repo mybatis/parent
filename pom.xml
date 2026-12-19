@@ -319,7 +319,7 @@
     <extra-enforcer-rules.version>1.14.0</extra-enforcer-rules.version>
     <fluido.version>2.1.0</fluido.version>
     <license.version>5.1.2</license.version>
-    <pmd.version>7.28.0</pmd.version>
+    <pmd.version>7.30.0</pmd.version>
     <restrict-imports-enforcer-rule.version>3.0.2</restrict-imports-enforcer-rule.version>
 
     <!-- Plugins versions -->
